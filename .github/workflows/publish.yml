@@ -8,12 +8,14 @@ on:
     paths:
       - pyproject.toml
 
+permissions:
+  issues: write
+
 jobs:
   publish-node:
     name: Publish custom node to registry
     runs-on: ubuntu-latest
-    permissions:
-      issues: write
+    if: ${{ github.repository_owner == 'laurigates' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v6
